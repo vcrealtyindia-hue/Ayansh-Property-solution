@@ -1,0 +1,2830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#141413" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ayansh Prop" />
+  <title>Ayansh Property Solutions</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="logo-192.png" />
+  <link rel="apple-touch-icon" href="logo-192.png" />
+  <style>
+    :root {
+      --bg-dark: #141413;
+      --bg-card-dark: #1e1e1c;
+      --bg-page: #f3f3f1;
+      --card-white: #ffffff;
+      --text-main: #181817;
+      --text-muted: #6b6b66;
+      --gold: #d4af37;
+      --gold-soft: #fdf8e7;
+      --gold-border: #e6c65b;
+      --green: #0f8a5f;
+      --green-soft: #e7f6f0;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --purple: #7e22ce;
+      --purple-soft: #faf5ff;
+      --red: #d9383a;
+      --border: #e4e4e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    /* Login Gate */
+    #loginGate {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-dark);
+      color: #fff;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .login-box {
+      background: var(--bg-card-dark);
+      border: 1px solid #2f2f2b;
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .login-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .login-logo-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      border: 1.2px solid var(--gold);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #121210;
+    }
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .login-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #a3a39e;
+      margin-bottom: 6px;
+      display: block;
+      font-weight: 600;
+    }
+    .login-select, .login-input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid #383833;
+      background: #141413;
+      color: #ffffff;
+      font-size: 15px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .login-select option {
+      background: #141413;
+      color: #ffffff;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--gold);
+      color: #141413;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    /* Header */
+    .top-header {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 14px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-pill {
+      font-size: 11px;
+      color: #34d399;
+      font-weight: 600;
+    }
+    .live-pill.syncing { color: #fbbf24; }
+    .live-pill.error { color: #f87171; }
+    .brand-sub {
+      font-size: 12px;
+      color: #b4b4ae;
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hdr-btn {
+      background: #232320;
+      color: #f4f4f0;
+      border: 1px solid #353530;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Search & Sort */
+    .search-wrap {
+      background: var(--bg-dark);
+      padding: 0 16px 12px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+    .search-input {
+      flex: 1;
+      background: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+    }
+    .sort-select {
+      background: #232320;
+      color: #fff;
+      border: 1px solid #3a3a35;
+      border-radius: 12px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      max-width: 132px;
+    }
+    .sort-select option {
+      background: #232320;
+      color: #ffffff;
+    }
+
+    /* Filter Bars */
+    .filters-area {
+      background: var(--bg-page);
+      padding: 10px 14px 4px;
+    }
+    .source-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+      padding: 0 2px 2px;
+      scrollbar-width: none;
+    }
+    .source-tabs::-webkit-scrollbar { display: none; }
+    .src-tab {
+      flex: 1 0 auto;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .src-tab.active {
+      background: var(--bg-dark);
+      color: #fff;
+      border-color: var(--bg-dark);
+    }
+    .tenant-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .tenant-filter-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .tenant-filter-select {
+      flex: 1;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+    }
+    .chip-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 0 2px 8px;
+      scrollbar-width: none;
+    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
+    .loc-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .loc-chip.active {
+      background: var(--bg-dark);
+      color: #fff;
+      border-color: var(--bg-dark);
+    }
+    .partner-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 0 2px 6px;
+      scrollbar-width: none;
+    }
+    .partner-row::-webkit-scrollbar { display: none; }
+    .partner-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .ptr-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .ptr-chip.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #6c5300;
+    }
+
+    /* Feed & Property Cards */
+    .feed {
+      padding: 8px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card-white);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .card-media {
+      position: relative;
+      height: 205px;
+      background: #232320;
+      cursor: pointer;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .media-overlay-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .badge-direct { background: var(--green); color: #fff; }
+    .badge-broker { background: #b45309; color: #fff; }
+    .badge-partner { background: rgba(255,255,255,0.94); color: #181817; }
+    .badge-code { background: #141413; color: var(--gold); border: 1px solid var(--gold); }
+    .badge-avail { background: var(--green); color: #fff; }
+    .badge-rented { background: #52524e; color: #fff; }
+
+    .badge-req-rent { background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; }
+    .badge-req-buy { background: var(--green-soft); color: var(--green); border: 1px solid #a7f3d0; }
+    .badge-req-comm { background: var(--purple-soft); color: var(--purple); border: 1px solid #e9d5ff; }
+
+    .badge-st-hot { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .badge-st-follow { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .badge-st-visit { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .badge-st-closed { background: #f3f4f6; color: #4b5563; border: 1px solid #d1d5db; }
+
+    .media-overlay-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px 12px 10px;
+      background: linear-gradient(to top, rgba(0,0,0,0.78), transparent);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      color: #fff;
+    }
+    .card-price {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .card-price small {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+    .card-sub-overlay {
+      font-size: 12px;
+      color: #e5e5e0;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+    .photo-count {
+      background: rgba(20,20,19,0.82);
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 13px 14px 14px;
+    }
+    .card-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill-soft {
+      background: #f2f2ef;
+      color: #363632;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .pill-tenant {
+      background: var(--gold-soft);
+      color: #6c5300;
+      border: 1px solid var(--gold-border);
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .date-tag {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 2px;
+      cursor: pointer;
+    }
+    .card-subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card-info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      background: #f8f8f6;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 11px;
+      font-size: 12.5px;
+    }
+    .info-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--text-main);
+    }
+
+    .lead-card-box {
+      padding: 14px;
+    }
+    .lead-budget-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8f8f6;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+    .lead-notes-box {
+      background: #fafaf8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      color: #444440;
+      margin-bottom: 11px;
+      line-height: 1.4;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 7px;
+    }
+    .btn-sm {
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f5f5f3;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-wa {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-dark {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--bg-dark);
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-danger-soft {
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #d9383a;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation (5 items) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg-dark);
+      padding: 9px 8px;
+      display: flex;
+      gap: 5px;
+      z-index: 120;
+      border-top: 1px solid #2a2a26;
+    }
+    .nav-btn {
+      flex: 1;
+      padding: 9px 4px;
+      border-radius: 999px;
+      border: 1px solid #32322d;
+      background: #1f1f1c;
+      color: #d4d4ce;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-btn.active {
+      background: #2c2a20;
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .nav-post {
+      background: var(--gold);
+      color: #141413;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.68);
+      z-index: 300;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-height: 92vh;
+      border-radius: 22px 22px 0 0;
+      overflow-y: auto;
+      padding-bottom: 24px;
+      position: relative;
+    }
+    .modal-header {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 10;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .close-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #232320;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Detail Modal Specific */
+    .detail-hero {
+      position: relative;
+      height: 250px;
+      background: #1a1a18;
+    }
+    .detail-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .detail-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(20,20,19,0.85);
+      color: #fff;
+      border: none;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .photo-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+    .photo-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(20,20,19,0.75);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .photo-dot.active {
+      background: var(--gold);
+      color: #141413;
+    }
+    .detail-content {
+      padding: 16px;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .detail-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      background: #fafaf8;
+    }
+    .detail-box-lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .detail-box-val {
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .amenity-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .amenity-tag {
+      background: #f3f3f0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Form Styling */
+    .form-body {
+      padding: 14px 16px;
+    }
+    .field-group {
+      margin-bottom: 13px;
+    }
+    .field-lbl {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      font-size: 14.5px;
+      background: #fff;
+      color: var(--text-main);
+      outline: none;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .seg-row {
+      display: flex;
+      gap: 8px;
+    }
+    .seg-btn {
+      flex: 1;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: center;
+    }
+    .seg-btn.active-green {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .seg-btn.active-dark {
+      background: var(--bg-dark);
+      color: #fff;
+      border-color: var(--bg-dark);
+    }
+    .furn-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .furn-chip {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .furn-chip.selected {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #5c4600;
+    }
+    .furn-chip.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .photo-preview-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .thumb-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb-del {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      border: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--bg-dark);
+      color: var(--gold);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  
+    /* Extra styles for Owner Private Box, Due Badge, Backup & iPhone Safe Area */
+    .bottom-nav {
+      padding-bottom: calc(9px + env(safe-area-inset-bottom, 0px));
+    }
+    body {
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+    .badge-due {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #f59e0b;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .badge-checked {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .owner-private-card {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 14px;
+      background: #181817;
+      color: #fff;
+      border: 1px solid #353530;
+    }
+    .owner-private-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #d4af37;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .owner-private-row {
+      font-size: 13.5px;
+      color: #f3f3f0;
+      margin-bottom: 4px;
+    }
+    .btn-owner-wa {
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: 1px solid #f59e0b;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-owner-wa.due {
+      background: #f59e0b;
+      color: #141413;
+      border-color: #d97706;
+    }
+    .readonly-input {
+      background: #f3f3f0 !important;
+      color: #52524e !important;
+      font-weight: 700;
+    }
+</style>
+</head>
+<body>
+
+  <!-- Single-User Private Login Gate (Raj Shah) -->
+  <div id="loginGate">
+    <div class="login-box">
+      <div class="login-brand">
+        <img src="data:image/jpeg;base64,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" alt="Ayansh Property Solutions Logo" class="login-logo-img" />
+        <div>
+          <div style="font-size:17px;font-weight:800;letter-spacing:0.5px;color:#d4af37;">AYANSH PROPERTY SOLUTIONS</div>
+          <div style="font-size:11px;letter-spacing:1.2px;color:#b4b4ae;margin-top:2px;">LIVE YOUR DREAM • RAJ SHAH</div>
+        </div>
+      </div>
+      <label class="login-label" for="loginPinInput">4-Digit Private PIN (Raj Shah)</label>
+      <input type="password" id="loginPinInput" class="login-input" maxlength="4" inputmode="numeric" placeholder="Enter 4-digit PIN (Default: 1111)" onkeydown="if(event.key==='Enter') handleLogin();" />
+      <div id="loginError" style="color:#f87171;font-size:12.5px;margin-bottom:10px;display:none;">Invalid PIN. Please enter 4-digit PIN (Default: 1111).</div>
+      <button type="button" id="loginSubmitBtn" class="login-btn" onclick="handleLogin()">Unlock My Portal</button>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="header-row">
+      <div class="brand-left">
+        <div class="logo-badge">
+          <img src="data:image/jpeg;base64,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" alt="Ayansh Property Solutions" />
+        </div>
+        <div>
+          <div class="brand-title">AYANSH PROPERTY <span class="live-pill">• Private</span></div>
+          <div class="brand-sub">Raj Shah • Sanand</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="hdr-btn" onclick="openBackupModal()">Backup</button>
+        <button type="button" class="hdr-btn" onclick="logoutOwner()">Lock</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search & Sort -->
+  <div class="search-wrap">
+    <div class="search-row">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search code (APR01), society, sub-area, owner..." oninput="renderFeed()" />
+      <select id="sortSelect" class="sort-select" onchange="renderFeed()">
+        <option value="recent">Recent</option>
+        <option value="oldest">Oldest</option>
+        <option value="lowest">Lowest Price</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-area">
+    <div class="source-tabs" id="sourceTabs"></div>
+    <div class="tenant-filter-row" id="tenantFilterRow" style="display:none;">
+      <span class="tenant-filter-lbl">Tenant Type:</span>
+      <select id="tenantFilterSelect" class="tenant-filter-select" onchange="onTenantFilterChange()">
+        <option value="All">All Tenants (Family &amp; Bachelor)</option>
+        <option value="Family">Family</option>
+        <option value="Bachelor">Bachelor</option>
+        <option value="Family & Bachelor">Family &amp; Bachelor</option>
+      </select>
+    </div>
+    <div class="chip-scroll" id="secondaryChips"></div>
+    <div class="partner-row" id="bhkChips" style="display:none;"></div>
+  </div>
+
+  <!-- Main Feed -->
+  <main class="feed" id="mainFeed">
+    <div style="text-align:center;padding:40px 20px;color:#6b6b66;">Loading your saved listings...</div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" id="navRent" onclick="switchTab('Rent')">Rent (0)</button>
+    <button type="button" class="nav-btn" id="navSell" onclick="switchTab('Sell')">Sell (0)</button>
+    <button type="button" class="nav-btn" id="navComm" onclick="switchTab('Comm')">Comm (0)</button>
+    <button type="button" class="nav-btn" id="navLeads" onclick="switchTab('Leads')">Leads (0)</button>
+    <button type="button" class="nav-btn nav-post" id="navActionBtn" onclick="onBottomActionClick()">+ Post</button>
+  </nav>
+
+  <!-- Property Details Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="backdropClose(event, 'detailModal')">
+    <div class="modal-sheet" id="detailModalContent"></div>
+  </div>
+
+  <!-- Add / Edit Property Modal -->
+  <div class="modal-backdrop" id="formModal" onclick="backdropClose(event, 'formModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="formModalTitle">Add New Listing</div>
+          <div style="font-size:12px;color:#0f8a5f;font-weight:700;" id="formCodePreview">Code: APR01</div>
+        </div>
+        <button type="button" class="close-circle" onclick="closeModal('formModal', false)">✕</button>
+      </div>
+      <div class="form-body">
+        <input type="hidden" id="editListingId" />
+
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-lbl">Category</label>
+            <select id="fCategory" class="form-select" onchange="onCategoryChange()">
+              <option value="Rent">Rent</option>
+              <option value="Sell">Sell</option>
+              <option value="Comm">Commercial &amp; Land</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-lbl">Listing Date</label>
+            <input type="date" id="fDate" class="form-input" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-lbl">Listing Source (Direct vs Via Broker)</label>
+          <div class="seg-row">
+            <button type="button" class="seg-btn active-green" id="srcDirectBtn" onclick="setSource('Direct Owner')">Direct Owner</button>
+            <button type="button" class="seg-btn" id="srcBrokerBtn" onclick="setSource('Via Broker')">Via Broker</button>
+          </div>
+        </div>
+
+        <!-- Private Owner Fields: ONLY shown for Direct Owner -->
+        <div class="two-col" id="ownerFields">
+          <div class="field-group">
+            <label class="field-lbl">Owner Name * (Private)</label>
+            <input type="text" id="fOwnerName" class="form-input" placeholder="e.g. Sureshbhai Patel" />
+          </div>
+          <div class="field-group">
+            <label class="field-lbl">Owner Mobile No. * (Private)</label>
+            <input type="tel" id="fOwnerPhone" class="form-input" placeholder="10-digit mobile" />
+          </div>
+        </div>
+
+        <!-- Broker Fields: ONLY shown for Via Broker -->
+        <div class="two-col" id="brokerFields" style="display:none;">
+          <div class="field-group">
+            <label class="field-lbl">Broker Name</label>
+            <input type="text" id="fBrokerName" class="form-input" placeholder="Broker name" />
+          </div>
+          <div class="field-group">
+            <label class="field-lbl">Broker Contact</label>
+            <input type="tel" id="fBrokerPhone" class="form-input" placeholder="Mobile number" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-lbl">Upload Photos Only (Max 5 • Auto-Compressed)</label>
+          <input type="file" id="fPhotos" class="form-input" accept="image/*" multiple onchange="handlePhotoUpload(event)" />
+          <div id="compressStatus" style="font-size:11.5px;color:#0f8a5f;margin-top:4px;"></div>
+          <div class="photo-preview-row" id="photoPreviewRow"></div>
+        </div>
+
+        <!-- Society Name & Flat No. (Private - never sent in Client Pitch) -->
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-lbl">Society / Project Name * (Private)</label>
+            <input type="text" id="fProject" class="form-input" placeholder="e.g. Harekrishna Residency" />
+          </div>
+          <div class="field-group">
+            <label class="field-lbl">Flat / Unit No. (Private)</label>
+            <input type="text" id="fFlatNo" class="form-input" placeholder="e.g. B-402 / Shop 5" />
+          </div>
+        </div>
+
+        <!-- Locality Locked to Sanand + Sub Location Dropdown -->
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-lbl">Locality</label>
+            <input type="text" id="fLocality" class="form-input readonly-input" value="Sanand" readonly />
+          </div>
+          <div class="field-group">
+            <label class="field-lbl">Sub Location *</label>
+            <select id="fSubLocation" class="form-select" onchange="toggleOtherSubLocation()">
+              <option value="Near Sanand D-mart">Near Sanand D-mart</option>
+              <option value="Eklingji Road">Eklingji Road</option>
+              <option value="Somnath Bus stand">Somnath Bus stand</option>
+              <option value="Sanand Bus stand">Sanand Bus stand</option>
+              <option value="Hajarimata Temple">Hajarimata Temple</option>
+              <option value="Aagaman hospital">Aagaman hospital</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group" id="otherSubLocationGroup" style="display:none;">
+          <label class="field-lbl">Enter Other Sub Location *</label>
+          <input type="text" id="fOtherSubLocation" class="form-input" placeholder="Enter specific area in Sanand..." />
+        </div>
+
+        <div class="field-group">
+          <label class="field-lbl">Type / BHK</label>
+          <select id="fBhk" class="form-select" onchange="onCategoryChange()">
+            <option value="1 Room">1 Room</option>
+            <option value="1 RK">1 RK</option>
+            <option value="1 BHK">1 BHK</option>
+            <option value="2 BHK" selected>2 BHK</option>
+            <option value="3 BHK">3 BHK</option>
+            <option value="4 BHK">4 BHK</option>
+            <option value="4+ BHK">4+ BHK</option>
+            <option value="Villa / Bungalow">Villa / Bungalow</option>
+            <option value="Shop / Office">Shop / Office</option>
+            <option value="Plot / Land">Plot / Land</option>
+          </select>
+        </div>
+
+        <div class="two-col">
+          <div class="field-group" id="rentPriceGroup">
+            <label class="field-lbl">Rent Price (₹/Month) *</label>
+            <input type="number" id="fRentPrice" class="form-input" placeholder="e.g. 12000" />
+          </div>
+          <div class="field-group" id="sellPriceGroup" style="display:none;">
+            <label class="field-lbl">Sell Price (Total ₹) *</label>
+            <input type="number" id="fSellPrice" class="form-input" placeholder="e.g. 3200000" />
+          </div>
+          <div class="field-group" id="depositGroup">
+            <label class="field-lbl">Deposit</label>
+            <select id="fDeposit" class="form-select">
+              <option value="1 Month Rent">1 Month Rent</option>
+              <option value="2 Months Rent" selected>2 Months Rent</option>
+              <option value="3 Months Rent">3 Months Rent</option>
+              <option value="Negotiable">Negotiable</option>
+              <option value="No Deposit">No Deposit</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Area & Facing hidden for Rental Properties -->
+        <div class="two-col" id="areaFacingGroup" style="display:none;">
+          <div class="field-group">
+            <label class="field-lbl">Area (Optional)</label>
+            <input type="text" id="fArea" class="form-input" placeholder="e.g. 2,000 sqyd" />
+          </div>
+          <div class="field-group">
+            <label class="field-lbl">Facing (Optional)</label>
+            <input type="text" id="fFacing" class="form-input" placeholder="e.g. East Facing" />
+          </div>
+        </div>
+
+        <!-- Tenant Preference + Bachelor Count Box (Hidden for Commercial) -->
+        <div id="tenantPrefGroup">
+          <div class="field-group">
+            <label class="field-lbl">Allowed Tenant Preference (Family / Bachelor)</label>
+            <select id="fTenantPref" class="form-select" onchange="toggleBachelorCountField()">
+              <option value="Family">Family</option>
+              <option value="Bachelor">Bachelor</option>
+              <option value="Family & Bachelor">Family &amp; Bachelor</option>
+            </select>
+          </div>
+          <div class="field-group" id="bachelorCountGroup" style="display:none;">
+            <label class="field-lbl">How Many Bachelors Allowed?</label>
+            <input type="number" id="fBachelorCount" class="form-input" min="1" max="20" placeholder="e.g. 2, 3, 4" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-lbl">Furnishing &amp; Furniture List</label>
+          <div class="seg-row">
+            <button type="button" class="seg-btn" id="furnUnfBtn" onclick="setFurnishing('Unfurnished')">Unfurnished</button>
+            <button type="button" class="seg-btn active-dark" id="furnSemiBtn" onclick="setFurnishing('Semi-Furnished')">Semi-Furnished</button>
+            <button type="button" class="seg-btn" id="furnFullBtn" onclick="setFurnishing('Furnished')">Furnished</button>
+          </div>
+          <div class="furn-chips" id="furnitureChipsContainer"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-lbl">Instagram Reel / Video Link</label>
+          <input type="url" id="fInstaLink" class="form-input" placeholder="https://www.instagram.com/reel/..." />
+        </div>
+
+        <div class="field-group">
+          <label class="field-lbl">Status</label>
+          <select id="fStatus" class="form-select">
+            <option value="Available">Available</option>
+            <option value="Closed / Rented">Closed / Rented</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-lbl">Private Notes (Hidden from Client)</label>
+          <textarea id="fNotes" class="form-textarea" rows="2" placeholder="Key location, maintenance, brokerage terms..."></textarea>
+        </div>
+
+        <button type="button" id="saveListingBtn" class="submit-btn" onclick="saveListing()">Save Property Listing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Lead Modal -->
+  <div class="modal-backdrop" id="leadFormModal" onclick="backdropClose(event, 'leadFormModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="leadFormTitle">Add New Client Lead</div>
+          <div style="font-size:12px;color:#0f8a5f;font-weight:700;" id="leadCodePreview">Code: Lead Rent Need 1</div>
+        </div>
+        <button type="button" class="close-circle" onclick="closeModal('leadFormModal', false)">✕</button>
+      </div>
+      <div class="form-body">
+        <input type="hidden" id="editLeadId" />
+
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-lbl">Requirement *</label>
+            <select id="lRequirement" class="form-select" onchange="onLeadRequirementChange()">
+              <option value="Need on Rent">Need on Rent</option>
+              <option value="Buy">Buy</option>
+              <option value="Need Comm & Land">Need Comm &amp; Land</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-lbl">Lead Date</label>
+            <input type="date" id="lDate" class="form-input" />
+          </div>
+        </div>
+
+        <div id="leadTenantGroup">
+          <div class="field-group">
+            <label class="field-lbl">Tenant Type (Family / Bachelor)</label>
+            <select id="lTenantType" class="form-select" onchange="toggleLeadBachelorCountField()">
+              <option value="Family">Family</option>
+              <option value="Bachelor">Bachelor</option>
+              <option value="Family & Bachelor">Family &amp; Bachelor</option>
+            </select>
+          </div>
+          <div class="field-group" id="leadBachelorCountGroup" style="display:none;">
+            <label class="field-lbl">No. of Bachelors</label>
+            <input type="number" id="lBachelorCount" class="form-input" min="1" max="20" placeholder="e.g. 2, 3, 4" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-lbl">Customer Name *</label>
+            <input type="text" id="lName" class="form-input" placeholder="e.g. Amit Shah" />
+          </div>
+          <div class="field-group">
+            <label class="field-lbl">Customer Phone No *</label>
+            <input type="tel" id="lPhone" class="form-input" placeholder="10-digit mobile" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-lbl">Locality</label>
+            <input type="text" id="lLocality" class="form-input readonly-input" value="Sanand" readonly />
+          </div>
+          <div class="field-group">
+            <label class="field-lbl">Preferred Sub Location</label>
+            <select id="lSubLocation" class="form-select" onchange="toggleOtherLeadSubLocation()">
+              <option value="Near Sanand D-mart">Near Sanand D-mart</option>
+              <option value="Eklingji Road">Eklingji Road</option>
+              <option value="Somnath Bus stand">Somnath Bus stand</option>
+              <option value="Sanand Bus stand">Sanand Bus stand</option>
+              <option value="Hajarimata Temple">Hajarimata Temple</option>
+              <option value="Aagaman hospital">Aagaman hospital</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group" id="otherLeadSubLocationGroup" style="display:none;">
+          <label class="field-lbl">Enter Other Sub Location *</label>
+          <input type="text" id="lOtherSubLocation" class="form-input" placeholder="Enter preferred area in Sanand..." />
+        </div>
+
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-lbl">Type / BHK</label>
+            <select id="lBhk" class="form-select" onchange="onLeadRequirementChange()">
+              <option value="1 Room">1 Room</option>
+              <option value="1 RK">1 RK</option>
+              <option value="1 BHK">1 BHK</option>
+              <option value="2 BHK" selected>2 BHK</option>
+              <option value="3 BHK">3 BHK</option>
+              <option value="4 BHK">4 BHK</option>
+              <option value="4+ BHK">4+ BHK</option>
+              <option value="Villa / Bungalow">Villa / Bungalow</option>
+              <option value="Shop / Office">Shop / Office</option>
+              <option value="Plot / Land">Plot / Land</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-lbl" id="lBudgetLabel">Client Budget (₹/Month)</label>
+            <input type="number" id="lBudget" class="form-input" placeholder="e.g. 12000" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-lbl">Lead Status</label>
+          <select id="lStatus" class="form-select">
+            <option value="Hot / New">Hot / New</option>
+            <option value="Follow-up">Follow-up</option>
+            <option value="Site Visit">Site Visit</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-lbl">Client Requirement / Notes</label>
+          <textarea id="lNotes" class="form-textarea" rows="2" placeholder="Shifting date, furnishing preference, loan status..."></textarea>
+        </div>
+
+        <button type="button" id="saveLeadBtn" class="submit-btn" onclick="saveLead()">Save Client Lead</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editable Client WhatsApp Pitch Modal (Strictly Private Details Hidden) -->
+  <div class="modal-backdrop" id="waModal" onclick="backdropClose(event, 'waModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Client WhatsApp Pitch</div>
+          <div style="font-size:11.5px;color:#0f8a5f;font-weight:700;">🔒 Owner, Mobile, Society &amp; Flat No. Hidden</div>
+        </div>
+        <button type="button" class="close-circle" onclick="closeModal('waModal', false)">✕</button>
+      </div>
+      <div class="form-body">
+        <div class="field-group">
+          <label class="field-lbl">Customize Client Message Before Sending</label>
+          <textarea id="waPitchTextarea" class="form-textarea" rows="11"></textarea>
+        </div>
+        <button type="button" class="btn-wa" style="width:100%;padding:14px;font-size:15px;" onclick="sendWhatsAppNow()">Send Client Pitch on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Availability Follow-Up Modal (2-3 Day Check — Direct Owner Only) -->
+  <div class="modal-backdrop" id="ownerWaModal" onclick="backdropClose(event, 'ownerWaModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Owner Availability Check (WhatsApp)</div>
+          <div style="font-size:11.5px;color:#b45309;font-weight:700;" id="ownerWaSubtitle">Send directly to property owner</div>
+        </div>
+        <button type="button" class="close-circle" onclick="closeModal('ownerWaModal', false)">✕</button>
+      </div>
+      <div class="form-body">
+        <input type="hidden" id="ownerWaListingId" />
+        <div class="field-group">
+          <label class="field-lbl">Owner Follow-Up Message (Editable)</label>
+          <textarea id="ownerWaTextarea" class="form-textarea" rows="8"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-sm" style="flex:1;padding:13px;" onclick="markOwnerCheckedFromModal()">✓ Mark Checked Today</button>
+          <button type="button" class="btn-wa" style="flex:1.4;padding:13px;font-size:14px;" onclick="sendOwnerWhatsAppNow()">Send to Owner on WA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup & Restore Modal -->
+  <div class="modal-backdrop" id="backupModal" onclick="backdropClose(event, 'backupModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Data Backup &amp; Restore</div>
+          <div style="font-size:11.5px;color:#6b6b66;font-weight:600;">100% Private Local Storage Protection</div>
+        </div>
+        <button type="button" class="close-circle" onclick="closeModal('backupModal', false)">✕</button>
+      </div>
+      <div class="form-body">
+        <div style="background:#f8f8f6;border:1px solid #e4e4e0;border-radius:12px;padding:12px;font-size:13px;color:#444440;margin-bottom:14px;line-height:1.45;">
+          Aapka saara data (Properties + Leads) aapke phone mein privately saved hai. Phone change karne ya safety ke liye kabhi bhi backup file download aur restore kar sakte hain.
+        </div>
+        <button type="button" class="submit-btn" style="margin-bottom:14px;" onclick="exportBackupJson()">⬇ Download Backup File (.json)</button>
+        <div class="field-group">
+          <label class="field-lbl">Restore From Backup File (.json)</label>
+          <input type="file" id="restoreBackupInput" class="form-input" accept=".json,application/json" onchange="importBackupJson(event)" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Single-User Offline Configuration (Ayansh Property Solutions - Raj Shah)
+    const OWNER_NAME = "Raj Shah";
+    const FIRM_NAME = "Ayansh Property Solutions";
+    const OWNER_PIN = "1111";
+
+    const STORAGE_PROPS_KEY = "ayansh_ps_properties_v2";
+    const STORAGE_LEADS_KEY = "ayansh_ps_leads_v2";
+    const STORAGE_AUTH_KEY = "ayansh_ps_unlocked_v2";
+
+    const FIXED_LOCALITY = "Sanand";
+    const SUB_LOCATIONS = [
+      "All",
+      "Near Sanand D-mart",
+      "Eklingji Road",
+      "Somnath Bus stand",
+      "Sanand Bus stand",
+      "Hajarimata Temple",
+      "Aagaman hospital"
+    ];
+    const BHK_FILTERS = ["All", "1 Room", "1 RK", "1 BHK", "2 BHK", "3 BHK", "4 BHK", "4+ BHK", "Villa / Bungalow", "Shop / Office", "Plot / Land"];
+    const LEAD_REQS = ["Need on Rent", "Buy", "Need Comm & Land"];
+    const LEAD_STATUSES = ["Hot / New", "Follow-up", "Site Visit", "Closed"];
+
+    const FURNITURE_OPTIONS = [
+      "Sofa Set", "Beds & Mattresses", "Wardrobes", "Modular Kitchen",
+      "Air Conditioners (AC)", "Refrigerator", "Washing Machine",
+      "TV & Entertainment Unit", "Dining Table", "Geyser / Water Heater",
+      "RO Water Purifier", "Curtains & Lights", "Gas Pipeline / Stove"
+    ];
+
+    const BRAND_LOGO = "data:image/jpeg;base64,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";
+    const DEFAULT_PLACEHOLDER = BRAND_LOGO;
+
+    let listings = [];
+    let leads = [];
+
+    // Navigation & Filter state
+    let activeTab = "Rent"; // Rent, Sell, Comm, Leads
+    let activeSource = "All";
+    let activeSubLocation = "All";
+    let activeTenantFilter = "All";
+    let activeBhkFilter = "All";
+
+    // Leads specific filter state
+    let activeLeadReq = "All";
+    let activeLeadStatus = "All";
+
+    // Property Form state
+    let formSource = "Direct Owner";
+    let formFurnishing = "Semi-Furnished";
+    let formFurniture = [];
+    let formPhotos = [];
+    let detailPhotoIdx = 0;
+
+    function escAttr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function escHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function todayISO() {
+      return new Date().toISOString().split("T")[0];
+    }
+
+    function daysSinceDate(dateStr) {
+      if (!dateStr) return 99;
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d.getTime())) return 99;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffMs = today.getTime() - d.getTime();
+      return Math.max(0, Math.floor(diffMs / 86400000));
+    }
+
+    function isCommercialType(bhk) {
+      const b = String(bhk || "").trim().toLowerCase();
+      return b === "shop / office" || b === "plot / land" || b.indexOf("comm") !== -1 || b.indexOf("shop") !== -1 || b.indexOf("office") !== -1 || b.indexOf("plot") !== -1 || b.indexOf("land") !== -1;
+    }
+
+    function isBachelorAllowed(pref) {
+      return pref === "Bachelor" || pref === "Family & Bachelor";
+    }
+
+    function formatTenantDisplay(pref, bCount) {
+      if (!pref) return "";
+      if (isBachelorAllowed(pref) && bCount) {
+        return pref + " (Max " + bCount + ")";
+      }
+      return pref;
+    }
+
+    function getPropPrefix(cat) {
+      if (cat === "Sell") return "APS";
+      if (cat === "Comm") return "APC";
+      return "APR";
+    }
+
+    function generateNextPropCode(cat) {
+      const prefix = getPropPrefix(cat);
+      let maxNum = 0;
+      listings.forEach(function (item) {
+        if (item.code && item.code.indexOf(prefix) === 0) {
+          const num = parseInt(item.code.slice(prefix.length), 10);
+          if (!isNaN(num) && num > maxNum) maxNum = num;
+        }
+      });
+      return prefix + String(maxNum + 1).padStart(2, "0");
+    }
+
+    function getLeadPrefix(req) {
+      if (req === "Buy") return "Lead Buy ";
+      if (req === "Need Comm & Land") return "Lead Comm ";
+      return "Lead Rent Need ";
+    }
+
+    function generateNextLeadCode(req) {
+      const prefix = getLeadPrefix(req);
+      let maxNum = 0;
+      leads.forEach(function (item) {
+        if (item.code && item.code.indexOf(prefix) === 0) {
+          const num = parseInt(item.code.slice(prefix.length), 10);
+          if (!isNaN(num) && num > maxNum) maxNum = num;
+        }
+      });
+      return prefix + String(maxNum + 1);
+    }
+
+    function loadLocalData() {
+      try {
+        const rawP = localStorage.getItem(STORAGE_PROPS_KEY);
+        if (rawP) listings = JSON.parse(rawP);
+      } catch (e) {
+        listings = [];
+      }
+      try {
+        const rawL = localStorage.getItem(STORAGE_LEADS_KEY);
+        if (rawL) leads = JSON.parse(rawL);
+      } catch (e) {
+        leads = [];
+      }
+      renderAll();
+    }
+
+    function saveLocalData() {
+      try {
+        localStorage.setItem(STORAGE_PROPS_KEY, JSON.stringify(listings));
+        localStorage.setItem(STORAGE_LEADS_KEY, JSON.stringify(leads));
+        return true;
+      } catch (e) {
+        alert("Device storage is full. Please delete old listings or attach fewer photos.");
+        return false;
+      }
+    }
+
+    function checkSession() {
+      let unlocked = null;
+      try {
+        unlocked = localStorage.getItem(STORAGE_AUTH_KEY);
+      } catch (e) {}
+      if (unlocked === "1") {
+        document.getElementById("loginGate").style.display = "none";
+      }
+    }
+
+    function handleLogin() {
+      const pin = document.getElementById("loginPinInput").value.trim();
+      if (pin !== OWNER_PIN) {
+        document.getElementById("loginError").style.display = "block";
+        return;
+      }
+      document.getElementById("loginError").style.display = "none";
+      try {
+        localStorage.setItem(STORAGE_AUTH_KEY, "1");
+      } catch (e) {}
+      document.getElementById("loginGate").style.display = "none";
+      renderAll();
+    }
+
+    function logoutOwner() {
+      try {
+        localStorage.removeItem(STORAGE_AUTH_KEY);
+      } catch (e) {}
+      document.getElementById("loginPinInput").value = "";
+      document.getElementById("loginGate").style.display = "flex";
+    }
+
+    // Mobile Hardware Back-Button Handling
+    let openModalStack = [];
+
+    function openModalWithHistory(id) {
+      const el = document.getElementById(id);
+      if (el && !el.classList.contains("open")) {
+        el.classList.add("open");
+        openModalStack.push(id);
+        try {
+          history.pushState({ modalId: id }, "", "#" + id);
+        } catch (e) {}
+      }
+    }
+
+    function closeModal(id, fromPopstate) {
+      const el = document.getElementById(id);
+      if (el && el.classList.contains("open")) {
+        el.classList.remove("open");
+        openModalStack = openModalStack.filter(function (m) { return m !== id; });
+        if (!fromPopstate && history.state && history.state.modalId === id) {
+          try {
+            history.back();
+          } catch (e) {}
+        }
+      }
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id, false);
+    }
+
+    window.addEventListener("popstate", function () {
+      if (openModalStack.length > 0) {
+        const lastId = openModalStack[openModalStack.length - 1];
+        closeModal(lastId, true);
+      }
+    });
+
+    function switchTab(tab) {
+      activeTab = tab;
+      activeSource = "All";
+      activeLeadReq = "All";
+      activeLeadStatus = "All";
+      activeTenantFilter = "All";
+      activeBhkFilter = "All";
+      document.getElementById("tenantFilterSelect").value = "All";
+
+      document.getElementById("navRent").classList.toggle("active", tab === "Rent");
+      document.getElementById("navSell").classList.toggle("active", tab === "Sell");
+      document.getElementById("navComm").classList.toggle("active", tab === "Comm");
+      document.getElementById("navLeads").classList.toggle("active", tab === "Leads");
+
+      const actionBtn = document.getElementById("navActionBtn");
+      const searchInput = document.getElementById("searchInput");
+      const sortSel = document.getElementById("sortSelect");
+
+      if (tab === "Leads") {
+        actionBtn.textContent = "+ Lead";
+        searchInput.placeholder = "Search Lead Buy 1, name, phone, sub-area...";
+        sortSel.innerHTML =
+          '<option value="recent">Recent</option>' +
+          '<option value="oldest">Oldest</option>' +
+          '<option value="lowest">Budget: Low-High</option>' +
+          '<option value="highest">Budget: High-Low</option>';
+      } else {
+        actionBtn.textContent = "+ Post";
+        searchInput.placeholder = "Search code (APR01), society, sub-area, owner...";
+        sortSel.innerHTML =
+          '<option value="recent">Recent</option>' +
+          '<option value="oldest">Oldest</option>' +
+          '<option value="lowest">Lowest Price</option>';
+      }
+
+      renderAll();
+    }
+
+    function onBottomActionClick() {
+      if (activeTab === "Leads") {
+        openLeadFormModal(null);
+      } else {
+        openFormModal(null);
+      }
+    }
+
+    function onTenantFilterChange() {
+      activeTenantFilter = document.getElementById("tenantFilterSelect").value;
+      renderFeed();
+    }
+
+    function renderFilterBars() {
+      document.getElementById("navRent").textContent = "Rent (" + listings.filter(function (l) { return l.category === "Rent"; }).length + ")";
+      document.getElementById("navSell").textContent = "Sell (" + listings.filter(function (l) { return l.category === "Sell"; }).length + ")";
+      document.getElementById("navComm").textContent = "Comm (" + listings.filter(function (l) { return l.category === "Comm"; }).length + ")";
+      document.getElementById("navLeads").textContent = "Leads (" + leads.length + ")";
+
+      const tenantRow = document.getElementById("tenantFilterRow");
+      const bhkEl = document.getElementById("bhkChips");
+      bhkEl.style.display = "flex";
+      bhkEl.innerHTML = '<span class="partner-lbl">TYPE / BHK:</span>' + BHK_FILTERS.map(function (b) {
+        return '<button type="button" class="ptr-chip ' + (activeBhkFilter === b ? "active" : "") + '" onclick="setBhkFilter(\'' + escAttr(b) + '\')">' + (b === "All" ? "All" : escHtml(b)) + '</button>';
+      }).join("");
+
+      if (activeTab === "Leads") {
+        const rentCnt = leads.filter(function (x) { return x.requirement === "Need on Rent"; }).length;
+        const buyCnt = leads.filter(function (x) { return x.requirement === "Buy"; }).length;
+        const commCnt = leads.filter(function (x) { return x.requirement === "Need Comm & Land"; }).length;
+
+        document.getElementById("sourceTabs").innerHTML =
+          '<button type="button" class="src-tab ' + (activeLeadReq === "All" ? "active" : "") + '" onclick="setLeadReqFilter(\'All\')">All Leads (' + leads.length + ')</button>' +
+          '<button type="button" class="src-tab ' + (activeLeadReq === "Need on Rent" ? "active" : "") + '" onclick="setLeadReqFilter(\'Need on Rent\')">Need on Rent (' + rentCnt + ')</button>' +
+          '<button type="button" class="src-tab ' + (activeLeadReq === "Buy" ? "active" : "") + '" onclick="setLeadReqFilter(\'Buy\')">Buy (' + buyCnt + ')</button>' +
+          '<button type="button" class="src-tab ' + (activeLeadReq === "Need Comm & Land" ? "active" : "") + '" onclick="setLeadReqFilter(\'Need Comm & Land\')">Need Comm &amp; Land (' + commCnt + ')</button>';
+
+        tenantRow.style.display = ((activeLeadReq === "All" || activeLeadReq === "Need on Rent") && !isCommercialType(activeBhkFilter)) ? "flex" : "none";
+
+        const stList = ["All"].concat(LEAD_STATUSES);
+        document.getElementById("secondaryChips").innerHTML = stList.map(function (st) {
+          return '<button type="button" class="loc-chip ' + (activeLeadStatus === st ? "active" : "") + '" onclick="setLeadStatusFilter(\'' + escAttr(st) + '\')">' + (st === "All" ? "All Status" : escHtml(st)) + '</button>';
+        }).join("");
+      } else {
+        const catItems = listings.filter(function (l) { return l.category === activeTab; });
+        const directCount = catItems.filter(function (l) { return l.source === "Direct Owner"; }).length;
+        const brokerCount = catItems.filter(function (l) { return l.source === "Via Broker"; }).length;
+        const labelCat = activeTab === "Comm" ? "Comm" : activeTab;
+
+        document.getElementById("sourceTabs").innerHTML =
+          '<button type="button" class="src-tab ' + (activeSource === "All" ? "active" : "") + '" onclick="setSourceFilter(\'All\')">All ' + labelCat + ' (' + catItems.length + ')</button>' +
+          '<button type="button" class="src-tab ' + (activeSource === "Direct Owner" ? "active" : "") + '" onclick="setSourceFilter(\'Direct Owner\')">Direct Owner (' + directCount + ')</button>' +
+          '<button type="button" class="src-tab ' + (activeSource === "Via Broker" ? "active" : "") + '" onclick="setSourceFilter(\'Via Broker\')">Via Broker (' + brokerCount + ')</button>';
+
+        tenantRow.style.display = (activeTab === "Rent" && !isCommercialType(activeBhkFilter)) ? "flex" : "none";
+
+        const dynamicSubs = SUB_LOCATIONS.slice();
+        listings.forEach(function (l) {
+          if (l.subLocation && dynamicSubs.indexOf(l.subLocation) === -1) dynamicSubs.push(l.subLocation);
+        });
+        document.getElementById("secondaryChips").innerHTML = dynamicSubs.map(function (sub) {
+          return '<button type="button" class="loc-chip ' + (activeSubLocation === sub ? "active" : "") + '" onclick="setSubLocationFilter(\'' + escAttr(sub) + '\')">' + escHtml(sub) + '</button>';
+        }).join("");
+      }
+    }
+
+    function setSourceFilter(s) { activeSource = s; renderAll(); }
+    function setSubLocationFilter(sub) { activeSubLocation = sub; renderAll(); }
+    function setBhkFilter(b) { activeBhkFilter = b; renderAll(); }
+    function setLeadReqFilter(r) { activeLeadReq = r; renderAll(); }
+    function setLeadStatusFilter(st) { activeLeadStatus = st; renderAll(); }
+
+    function formatRupees(num) {
+      if (!num && num !== 0) return "On Request";
+      return "₹" + Number(num).toLocaleString("en-IN");
+    }
+
+    function renderFeed() {
+      if (activeTab === "Leads") {
+        renderLeadsFeed();
+      } else {
+        renderPropertiesFeed();
+      }
+    }
+
+    function renderPropertiesFeed() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sortBy = document.getElementById("sortSelect").value;
+
+      const filtered = listings.filter(function (item) {
+        if (item.category !== activeTab) return false;
+        if (activeSource !== "All" && item.source !== activeSource) return false;
+        if (activeSubLocation !== "All" && item.subLocation !== activeSubLocation) return false;
+        if (activeBhkFilter !== "All" && String(item.bhk || "").trim().toLowerCase() !== activeBhkFilter.toLowerCase()) return false;
+        if (activeTab === "Rent" && activeTenantFilter !== "All") {
+          if (isCommercialType(item.bhk)) return false;
+          const pref = item.tenantPref || "Family";
+          if (activeTenantFilter === "Family" && pref !== "Family" && pref !== "Family & Bachelor") return false;
+          if (activeTenantFilter === "Bachelor" && pref !== "Bachelor" && pref !== "Family & Bachelor") return false;
+          if (activeTenantFilter === "Family & Bachelor" && pref !== "Family & Bachelor") return false;
+        }
+        if (q) {
+          const hay = (
+            item.code + " " + item.project + " " + (item.flatNo || "") + " " +
+            FIXED_LOCALITY + " " + (item.subLocation || "") + " " + item.bhk + " " +
+            (item.ownerName || "") + " " + (item.ownerPhone || "") + " " + (item.brokerName || "")
+          ).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      filtered.sort(function (a, b) {
+        if (sortBy === "lowest") return (Number(a.price) || 0) - (Number(b.price) || 0);
+        if (sortBy === "oldest") {
+          const cmp = String(a.date || "").localeCompare(String(b.date || ""));
+          return cmp !== 0 ? cmp : (a.updatedAt || 0) - (b.updatedAt || 0);
+        }
+        const cmp = String(b.date || "").localeCompare(String(a.date || ""));
+        return cmp !== 0 ? cmp : (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+
+      const feed = document.getElementById("mainFeed");
+      if (filtered.length === 0) {
+        feed.innerHTML = '<div style="text-align:center;padding:40px 20px;color:#6b6b66;">No matching listings found. Tap <b>+ Post</b> below to add one.</div>';
+        return;
+      }
+
+      feed.innerHTML = filtered.map(function (item) {
+        const photo = (item.photos && item.photos.length > 0) ? item.photos[0] : DEFAULT_PLACEHOLDER;
+        const photoCount = (item.photos && item.photos.length && item.photos[0] !== DEFAULT_PLACEHOLDER) ? item.photos.length : 0;
+        const isRent = item.category === "Rent";
+        const isCommBhk = isCommercialType(item.bhk);
+        const isDirect = item.source === "Direct Owner";
+        const priceSuffix = isRent ? "<small>/month</small>" : "";
+        const tenantDisp = formatTenantDisplay(item.tenantPref, item.bachelorCount);
+
+        const daysSinceCheck = daysSinceDate(item.lastOwnerCheck || item.date);
+        const checkDue = isDirect && item.status === "Available" && daysSinceCheck >= 2;
+
+        let overlaySub = "";
+        if (isRent && !isCommBhk && tenantDisp) {
+          overlaySub = escHtml(tenantDisp) + " allowed";
+        } else if (!isRent && item.area) {
+          overlaySub = escHtml(item.area);
+        }
+
+        let infoRowHtml = "";
+        if (isRent) {
+          infoRowHtml =
+            '<div class="card-info-row">' +
+              '<span><b>Deposit:</b> ' + escHtml(item.deposit || "2 Months Rent") + '</span>' +
+              (!isCommBhk && tenantDisp ? '<span class="info-chip">' + escHtml(tenantDisp) + '</span>' : '') +
+            '</div>';
+        } else if (item.area || item.facing) {
+          infoRowHtml =
+            '<div class="card-info-row">' +
+              '<span>' + (item.area ? '<b>Area:</b> ' + escHtml(item.area) : '') + '</span>' +
+              (item.facing ? '<span class="info-chip">✓ ' + escHtml(item.facing) + '</span>' : '') +
+            '</div>';
+        }
+
+        const ownerSummaryLine = isDirect && item.ownerName
+          ? '<div style="font-size:12px;color:#52524e;margin-bottom:8px;font-weight:600;">🔒 Owner: ' + escHtml(item.ownerName) + (item.ownerPhone ? ' • ' + escHtml(item.ownerPhone) : '') + '</div>'
+          : (!isDirect && item.brokerName
+              ? '<div style="font-size:12px;color:#92400e;margin-bottom:8px;font-weight:600;">Broker: ' + escHtml(item.brokerName) + (item.brokerPhone ? ' • ' + escHtml(item.brokerPhone) : '') + '</div>'
+              : '');
+
+        const dueBadgeHtml = checkDue
+          ? '<button type="button" class="badge-due" onclick="openOwnerWaModal(\'' + escAttr(item.id) + '\')">⏰ Owner Check Due (' + daysSinceCheck + 'd)</button>'
+          : (isDirect && item.status === "Available" && item.lastOwnerCheck === todayISO()
+              ? '<span class="badge-checked">✓ Checked Today</span>'
+              : '');
+
+        return (
+          '<article class="card">' +
+            '<div class="card-media" onclick="openDetailModal(\'' + escAttr(item.id) + '\')">' +
+              '<img src="' + photo + '" alt="' + escHtml(item.project) + '" />' +
+              '<div class="media-overlay-top">' +
+                '<div class="badge-group">' +
+                  '<span class="badge badge-code">' + escHtml(item.code || "APR") + '</span>' +
+                  '<span class="badge ' + (isDirect ? "badge-direct" : "badge-broker") + '">' + escHtml(item.source.toUpperCase()) + '</span>' +
+                '</div>' +
+                '<span class="badge ' + (item.status === "Available" ? "badge-avail" : "badge-rented") + '">' + escHtml(item.status) + '</span>' +
+              '</div>' +
+              '<div class="media-overlay-bottom">' +
+                '<div>' +
+                  '<div class="card-price">' + formatRupees(item.price) + ' ' + priceSuffix + '</div>' +
+                  (overlaySub ? '<div class="card-sub-overlay">' + overlaySub + '</div>' : '') +
+                '</div>' +
+                '<div class="photo-count">' + photoCount + '/5 Photos</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card-body">' +
+              '<div class="card-meta-top">' +
+                '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+                  '<span class="pill-soft">' + escHtml(item.furnishing) + '</span>' +
+                  dueBadgeHtml +
+                '</div>' +
+                '<span class="date-tag">' + escHtml(item.date || "") + '</span>' +
+              '</div>' +
+              '<div class="card-title" onclick="openDetailModal(\'' + escAttr(item.id) + '\')">' + escHtml(item.project) + (item.flatNo ? ' <span style="font-size:13.5px;font-weight:700;color:#6b6b66;">(' + escHtml(item.flatNo) + ')</span>' : '') + '</div>' +
+              '<div class="card-subtitle">' + escHtml(item.bhk) + ' • ' + escHtml(item.subLocation || "") + ', ' + FIXED_LOCALITY + '</div>' +
+              ownerSummaryLine +
+              infoRowHtml +
+              '<div class="card-actions">' +
+                '<button type="button" class="btn-sm" onclick="openDetailModal(\'' + escAttr(item.id) + '\')">Details</button>' +
+                '<button type="button" class="btn-sm" onclick="openFormModal(\'' + escAttr(item.id) + '\')">Edit</button>' +
+                (isDirect ? '<button type="button" class="btn-owner-wa ' + (checkDue ? 'due' : '') + '" onclick="openOwnerWaModal(\'' + escAttr(item.id) + '\')">Owner WA</button>' : '') +
+                '<button type="button" class="btn-wa" onclick="openWhatsAppModal(\'' + escAttr(item.id) + '\')">Client Pitch</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    function getReqBadgeClass(req) {
+      if (req === "Buy") return "badge-req-buy";
+      if (req === "Need Comm & Land") return "badge-req-comm";
+      return "badge-req-rent";
+    }
+
+    function getStatusBadgeClass(st) {
+      if (st === "Follow-up") return "badge-st-follow";
+      if (st === "Site Visit") return "badge-st-visit";
+      if (st === "Closed") return "badge-st-closed";
+      return "badge-st-hot";
+    }
+
+    function renderLeadsFeed() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sortBy = document.getElementById("sortSelect").value;
+
+      const filtered = leads.filter(function (item) {
+        if (activeLeadReq !== "All" && item.requirement !== activeLeadReq) return false;
+        if (activeLeadStatus !== "All" && item.status !== activeLeadStatus) return false;
+        if (activeBhkFilter !== "All" && String(item.bhk || "").trim().toLowerCase() !== activeBhkFilter.toLowerCase()) return false;
+        if ((activeLeadReq === "All" || activeLeadReq === "Need on Rent") && activeTenantFilter !== "All") {
+          if (item.requirement !== "Need on Rent" || isCommercialType(item.bhk)) return false;
+          const t = item.tenantType || "Family";
+          if (activeTenantFilter === "Family" && t !== "Family" && t !== "Family & Bachelor") return false;
+          if (activeTenantFilter === "Bachelor" && t !== "Bachelor" && t !== "Family & Bachelor") return false;
+          if (activeTenantFilter === "Family & Bachelor" && t !== "Family & Bachelor") return false;
+        }
+        if (q) {
+          const hay = (item.code + " " + item.name + " " + item.phone + " " + FIXED_LOCALITY + " " + (item.subLocation || "") + " " + item.bhk + " " + item.requirement + " " + (item.notes || "")).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      filtered.sort(function (a, b) {
+        if (sortBy === "lowest") return (Number(a.budget) || 0) - (Number(b.budget) || 0);
+        if (sortBy === "highest") return (Number(b.budget) || 0) - (Number(a.budget) || 0);
+        if (sortBy === "oldest") {
+          const cmp = String(a.date || "").localeCompare(String(b.date || ""));
+          return cmp !== 0 ? cmp : (a.updatedAt || 0) - (b.updatedAt || 0);
+        }
+        const cmp = String(b.date || "").localeCompare(String(a.date || ""));
+        return cmp !== 0 ? cmp : (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+
+      const feed = document.getElementById("mainFeed");
+      if (filtered.length === 0) {
+        feed.innerHTML = '<div style="text-align:center;padding:40px 20px;color:#6b6b66;">No matching leads found. Tap <b>+ Lead</b> below to add a client lead.</div>';
+        return;
+      }
+
+      feed.innerHTML = filtered.map(function (item) {
+        const isRent = item.requirement === "Need on Rent";
+        const isCommBhk = isCommercialType(item.bhk);
+        const tenantDisp = formatTenantDisplay(item.tenantType, item.bachelorCount);
+        const cleanPhone = String(item.phone || "").replace(/[^0-9+]/g, "");
+        const waDigits = cleanPhone.replace(/^\+/, "");
+        const waPhone = waDigits.length === 10 ? "91" + waDigits : waDigits;
+        const waMsg = encodeURIComponent("Hello " + item.name + ", following up from " + FIRM_NAME + " regarding your " + item.requirement + " requirement (" + item.bhk + " near " + (item.subLocation || FIXED_LOCALITY) + ", Sanand).");
+
+        return (
+          '<article class="card lead-card-box">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' +
+                '<span class="badge badge-code">' + escHtml(item.code || "Lead") + '</span>' +
+                '<span class="badge ' + getReqBadgeClass(item.requirement) + '">' + escHtml(item.requirement) + '</span>' +
+                (isRent && !isCommBhk && tenantDisp ? '<span class="pill-tenant">' + escHtml(tenantDisp) + '</span>' : '') +
+              '</div>' +
+              '<button type="button" class="badge ' + getStatusBadgeClass(item.status) + '" style="cursor:pointer;" onclick="cycleLeadStatus(\'' + escAttr(item.id) + '\')">' + escHtml(item.status) + ' ↻</button>' +
+            '</div>' +
+            '<div>' +
+              '<div style="font-size:18px;font-weight:800;color:#181817;">' + escHtml(item.name) + '</div>' +
+              '<div style="font-size:13.5px;color:#555550;font-weight:600;margin-top:2px;">📞 ' + escHtml(item.phone || "No phone") + '</div>' +
+            '</div>' +
+            '<div class="lead-budget-box">' +
+              '<div>' +
+                '<div style="font-size:10.5px;font-weight:700;color:#6b6b66;text-transform:uppercase;">CLIENT BUDGET</div>' +
+                '<div style="font-size:17px;font-weight:800;color:#181817;margin-top:2px;">' + formatRupees(item.budget) + (isRent ? '<small style="font-size:12px;font-weight:600;">/mo</small>' : '') + '</div>' +
+              '</div>' +
+              '<div style="text-align:right;">' +
+                '<div style="font-size:13px;font-weight:700;color:#181817;">' + escHtml(item.bhk) + ' • ' + escHtml(item.subLocation || FIXED_LOCALITY) + '</div>' +
+                '<div style="font-size:11.5px;color:#6b6b66;margin-top:2px;">Sanand • ' + escHtml(item.date || "") + '</div>' +
+              '</div>' +
+            '</div>' +
+            (item.notes ? '<div class="lead-notes-box">' + escHtml(item.notes) + '</div>' : '') +
+            '<div class="card-actions">' +
+              '<a class="btn-dark" style="flex:1;" href="tel:' + escHtml(cleanPhone) + '">Call</a>' +
+              '<a class="btn-wa" style="flex:1.2;" target="_blank" rel="noopener" href="https://wa.me/' + escHtml(waPhone) + '?text=' + waMsg + '">WhatsApp</a>' +
+              '<button type="button" class="btn-sm" onclick="openLeadFormModal(\'' + escAttr(item.id) + '\')">Edit</button>' +
+              '<button type="button" class="btn-danger-soft" onclick="deleteLead(\'' + escAttr(item.id) + '\')">Delete</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    function renderAll() {
+      renderFilterBars();
+      renderFeed();
+    }
+
+    // Property Details Modal
+    function openDetailModal(id) {
+      const item = listings.find(function (l) { return l.id === id; });
+      if (!item) return;
+      detailPhotoIdx = 0;
+      renderDetailContent(item);
+      openModalWithHistory("detailModal");
+    }
+
+    function setDetailPhoto(id, idx) {
+      const item = listings.find(function (l) { return l.id === id; });
+      if (!item) return;
+      detailPhotoIdx = idx;
+      renderDetailContent(item);
+    }
+
+    function renderDetailContent(item) {
+      const photos = (item.photos && item.photos.length) ? item.photos : [DEFAULT_PLACEHOLDER];
+      const realPhotoCount = (item.photos && item.photos.length && item.photos[0] !== DEFAULT_PLACEHOLDER) ? item.photos.length : 0;
+      const activeImg = photos[detailPhotoIdx] || photos[0];
+      const isRent = item.category === "Rent";
+      const isCommBhk = isCommercialType(item.bhk);
+      const isDirect = item.source === "Direct Owner";
+      const tenantDisp = formatTenantDisplay(item.tenantPref, item.bachelorCount);
+      const daysSinceCheck = daysSinceDate(item.lastOwnerCheck || item.date);
+      const checkDue = isDirect && item.status === "Available" && daysSinceCheck >= 2;
+
+      const dotsHtml = photos.length > 1
+        ? '<div class="photo-dots">' + photos.map(function (_, idx) {
+            return '<button type="button" class="photo-dot ' + (idx === detailPhotoIdx ? "active" : "") + '" onclick="setDetailPhoto(\'' + escAttr(item.id) + '\', ' + idx + ')">' + (idx + 1) + '</button>';
+          }).join("") + '</div>'
+        : "";
+
+      const gridLeft = (isRent && !isCommBhk)
+        ? '<div class="detail-box"><div class="detail-box-lbl">Tenant Preference</div><div class="detail-box-val">' + escHtml(tenantDisp || "Family") + '</div></div>'
+        : '<div class="detail-box"><div class="detail-box-lbl">' + (isRent ? 'Property Type' : 'Area &amp; Facing') + '</div><div class="detail-box-val">' + (isRent ? escHtml(item.bhk || "Commercial") : (escHtml(item.area || "—") + (item.facing ? " • " + escHtml(item.facing) : ""))) + '</div></div>';
+
+      const gridRight = isRent
+        ? '<div class="detail-box"><div class="detail-box-lbl">Rent / Deposit</div><div class="detail-box-val">' + formatRupees(item.price) + '/mo</div><div style="font-size:12px;color:#6b6b66;margin-top:2px;">Deposit: ' + escHtml(item.deposit || "2 Months Rent") + '</div></div>'
+        : '<div class="detail-box"><div class="detail-box-lbl">Total Sell Price</div><div class="detail-box-val">' + formatRupees(item.price) + '</div></div>';
+
+      const furnitureHtml = (item.furnishing !== "Unfurnished" && item.furniture && item.furniture.length)
+        ? '<div style="margin-top:14px;"><div class="field-lbl">FURNITURE &amp; AMENITIES (' + escHtml(item.furnishing.toUpperCase()) + ')</div><div class="amenity-list">' +
+          item.furniture.map(function (f) { return '<span class="amenity-tag">✓ ' + escHtml(f) + '</span>'; }).join("") +
+          '</div></div>'
+        : '<div style="margin-top:14px;"><span class="pill-soft">' + escHtml(item.furnishing) + '</span></div>';
+
+      const instaHtml = item.instaLink
+        ? '<div style="margin-top:14px;"><a href="' + escHtml(item.instaLink) + '" target="_blank" rel="noopener" style="display:block;text-align:center;padding:11px;border-radius:10px;background:#fdf2f8;color:#be185d;border:1px solid #fbcfe8;font-weight:700;font-size:13px;text-decoration:none;">▶ Watch Video on Instagram</a></div>'
+        : "";
+
+      let privateContactHtml = "";
+      if (isDirect) {
+        const cleanOwnerPhone = String(item.ownerPhone || "").replace(/[^0-9+]/g, "");
+        privateContactHtml =
+          '<div class="owner-private-card">' +
+            '<div class="owner-private-title">' +
+              '<span>🔒 Owner Details (Private • Hidden from Client)</span>' +
+              (checkDue ? '<span class="badge-due">⏰ Check Due (' + daysSinceCheck + 'd)</span>' : '<span class="badge-checked">Checked: ' + escHtml(item.lastOwnerCheck || item.date || "Today") + '</span>') +
+            '</div>' +
+            '<div class="owner-private-row"><b>Owner:</b> ' + escHtml(item.ownerName || "Not added") + '</div>' +
+            '<div class="owner-private-row"><b>Mobile:</b> ' + escHtml(item.ownerPhone || "Not added") + '</div>' +
+            '<div class="owner-private-row"><b>Society / Flat:</b> ' + escHtml(item.project) + (item.flatNo ? ' • Flat ' + escHtml(item.flatNo) : '') + '</div>' +
+            '<div style="display:flex;gap:8px;margin-top:10px;">' +
+              (cleanOwnerPhone ? '<a href="tel:' + escHtml(cleanOwnerPhone) + '" class="btn-sm" style="flex:1;background:#2a2a26;color:#fff;border-color:#44443e;">📞 Call Owner</a>' : '') +
+              '<button type="button" class="btn-owner-wa ' + (checkDue ? 'due' : '') + '" style="flex:1.4;" onclick="openOwnerWaModal(\'' + escAttr(item.id) + '\')">Owner WA Update</button>' +
+            '</div>' +
+          '</div>';
+      } else {
+        const cleanBrokerPhone = String(item.brokerPhone || "").replace(/[^0-9+]/g, "");
+        privateContactHtml =
+          '<div style="margin-top:12px;padding:12px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;font-size:12.5px;">' +
+            '<div style="font-weight:800;color:#92400e;margin-bottom:4px;">EXTERNAL BROKER DETAILS (PRIVATE)</div>' +
+            '<div><b>Broker:</b> ' + escHtml(item.brokerName || "N/A") + (item.brokerPhone ? ' (' + escHtml(item.brokerPhone) + ')' : '') + '</div>' +
+            '<div style="margin-top:3px;"><b>Society / Flat:</b> ' + escHtml(item.project) + (item.flatNo ? ' • Flat ' + escHtml(item.flatNo) : '') + '</div>' +
+            (cleanBrokerPhone ? '<a href="tel:' + escHtml(cleanBrokerPhone) + '" class="btn-sm" style="display:inline-block;margin-top:8px;">📞 Call Broker</a>' : '') +
+          '</div>';
+      }
+
+      const notesHtml = item.notes
+        ? '<div style="margin-top:12px;padding:10px;border-radius:10px;background:#f3f3f0;font-size:12.5px;"><b>Private Notes:</b> ' + escHtml(item.notes) + '</div>'
+        : "";
+
+      document.getElementById("detailModalContent").innerHTML =
+        '<div class="detail-hero">' +
+          '<img src="' + activeImg + '" alt="' + escHtml(item.project) + '" />' +
+          '<button type="button" class="detail-close" onclick="closeModal(\'detailModal\', false)">✕</button>' +
+          dotsHtml +
+        '</div>' +
+        '<div class="detail-content">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
+              '<span class="badge badge-code">' + escHtml(item.code) + '</span>' +
+              '<span class="badge ' + (isDirect ? "badge-direct" : "badge-broker") + '">' + escHtml(item.source.toUpperCase()) + '</span>' +
+            '</div>' +
+            '<button type="button" class="badge ' + (item.status === "Available" ? "badge-avail" : "badge-rented") + '" style="border:none;cursor:pointer;" onclick="toggleStatus(\'' + escAttr(item.id) + '\')">' + escHtml(item.status) + ' ↻</button>' +
+          '</div>' +
+          '<h2 style="font-size:21px;font-weight:800;margin-top:8px;">' + escHtml(item.project) + (item.flatNo ? ' (' + escHtml(item.flatNo) + ')' : '') + '</h2>' +
+          '<div style="font-size:14px;color:#6b6b66;">' + escHtml(item.bhk) + ' • ' + escHtml(item.subLocation || "") + ', ' + FIXED_LOCALITY + ' • Listed: ' + escHtml(item.date || "N/A") + '</div>' +
+          '<div class="detail-grid">' + gridLeft + gridRight + '</div>' +
+          privateContactHtml +
+          furnitureHtml +
+          instaHtml +
+          notesHtml +
+          '<div style="display:flex;gap:8px;margin-top:18px;">' +
+            '<button type="button" class="btn-dark" style="flex:1;padding:13px;" onclick="editFromDetail(\'' + escAttr(item.id) + '\')">Edit All Details</button>' +
+            '<button type="button" class="btn-wa" style="flex:1.4;padding:13px;" onclick="openWhatsAppModal(\'' + escAttr(item.id) + '\')">Client Pitch (WA)</button>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;margin-top:10px;">' +
+            '<button type="button" class="btn-sm" style="flex:1;" onclick="downloadPhotos(\'' + escAttr(item.id) + '\')">Download Photos (' + realPhotoCount + ')</button>' +
+            '<button type="button" class="btn-danger-soft" style="flex:1;" onclick="deleteListing(\'' + escAttr(item.id) + '\')">Delete Listing</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function editFromDetail(id) {
+      closeModal("detailModal", false);
+      setTimeout(function () { openFormModal(id); }, 150);
+    }
+
+    function toggleStatus(id) {
+      const item = listings.find(function (l) { return l.id === id; });
+      if (!item) return;
+      item.status = item.status === "Available" ? "Closed / Rented" : "Available";
+      item.updatedAt = Date.now();
+      saveLocalData();
+      renderDetailContent(item);
+      renderFeed();
+    }
+
+    function deleteListing(id) {
+      if (!confirm("Delete this property listing?")) return;
+      listings = listings.filter(function (l) { return l.id !== id; });
+      saveLocalData();
+      closeModal("detailModal", false);
+      renderAll();
+    }
+
+    function downloadPhotos(id) {
+      const item = listings.find(function (l) { return l.id === id; });
+      if (!item || !item.photos || !item.photos.length) return;
+      const realPhotos = item.photos.filter(function (p) { return p !== DEFAULT_PLACEHOLDER; });
+      if (!realPhotos.length) {
+        alert("No uploaded photos on this listing.");
+        return;
+      }
+      realPhotos.forEach(function (dataUrl, i) {
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = item.code + "_" + String(item.project || "property").replace(/\s+/g, "_") + "_" + (i + 1) + ".jpg";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+    }
+
+    // Property Add / Edit Form
+    function openFormModal(editId) {
+      renderFurnitureChips();
+      document.getElementById("compressStatus").textContent = "";
+      document.getElementById("fPhotos").value = "";
+
+      if (editId) {
+        const item = listings.find(function (l) { return l.id === editId; });
+        if (!item) return;
+        document.getElementById("formModalTitle").textContent = "Edit Listing";
+        document.getElementById("formCodePreview").textContent = "Code: " + item.code;
+        document.getElementById("editListingId").value = item.id;
+        document.getElementById("fCategory").value = item.category;
+        document.getElementById("fDate").value = item.date || todayISO();
+        setSource(item.source || "Direct Owner");
+        document.getElementById("fOwnerName").value = item.ownerName || "";
+        document.getElementById("fOwnerPhone").value = item.ownerPhone || "";
+        document.getElementById("fBrokerName").value = item.brokerName || "";
+        document.getElementById("fBrokerPhone").value = item.brokerPhone || "";
+        document.getElementById("fProject").value = item.project || "";
+        document.getElementById("fFlatNo").value = item.flatNo || "";
+        document.getElementById("fLocality").value = FIXED_LOCALITY;
+
+        if (SUB_LOCATIONS.indexOf(item.subLocation) !== -1 && item.subLocation !== "All") {
+          document.getElementById("fSubLocation").value = item.subLocation;
+          document.getElementById("otherSubLocationGroup").style.display = "none";
+          document.getElementById("fOtherSubLocation").value = "";
+        } else {
+          document.getElementById("fSubLocation").value = "Other";
+          document.getElementById("otherSubLocationGroup").style.display = "block";
+          document.getElementById("fOtherSubLocation").value = item.subLocation || "";
+        }
+
+        document.getElementById("fBhk").value = item.bhk || "2 BHK";
+        document.getElementById("fRentPrice").value = item.category === "Rent" ? (item.price || "") : "";
+        document.getElementById("fSellPrice").value = item.category !== "Rent" ? (item.price || "") : "";
+        document.getElementById("fDeposit").value = item.deposit || "2 Months Rent";
+        document.getElementById("fArea").value = item.area || "";
+        document.getElementById("fFacing").value = item.facing || "";
+        document.getElementById("fTenantPref").value = item.tenantPref || "Family";
+        document.getElementById("fBachelorCount").value = item.bachelorCount || "";
+        formFurniture = item.furnishing === "Unfurnished" ? [] : (item.furniture || []).slice();
+        setFurnishing(item.furnishing || "Semi-Furnished");
+        document.getElementById("fInstaLink").value = item.instaLink || "";
+        document.getElementById("fStatus").value = item.status || "Available";
+        document.getElementById("fNotes").value = item.notes || "";
+        formPhotos = (item.photos || []).filter(function (p) { return p !== DEFAULT_PLACEHOLDER; });
+      } else {
+        const defaultCat = (activeTab === "Sell" || activeTab === "Comm") ? activeTab : "Rent";
+        document.getElementById("formModalTitle").textContent = "Add New Listing";
+        document.getElementById("editListingId").value = "";
+        document.getElementById("fCategory").value = defaultCat;
+        document.getElementById("formCodePreview").textContent = "Code: " + generateNextPropCode(defaultCat);
+        document.getElementById("fDate").value = todayISO();
+        setSource("Direct Owner");
+        document.getElementById("fOwnerName").value = "";
+        document.getElementById("fOwnerPhone").value = "";
+        document.getElementById("fBrokerName").value = "";
+        document.getElementById("fBrokerPhone").value = "";
+        document.getElementById("fProject").value = "";
+        document.getElementById("fFlatNo").value = "";
+        document.getElementById("fLocality").value = FIXED_LOCALITY;
+        document.getElementById("fSubLocation").value = "Near Sanand D-mart";
+        document.getElementById("otherSubLocationGroup").style.display = "none";
+        document.getElementById("fOtherSubLocation").value = "";
+        document.getElementById("fBhk").value = "2 BHK";
+        document.getElementById("fRentPrice").value = "";
+        document.getElementById("fSellPrice").value = "";
+        document.getElementById("fDeposit").value = "2 Months Rent";
+        document.getElementById("fArea").value = "";
+        document.getElementById("fFacing").value = "";
+        document.getElementById("fTenantPref").value = "Family";
+        document.getElementById("fBachelorCount").value = "";
+        formFurniture = [];
+        setFurnishing("Semi-Furnished");
+        document.getElementById("fInstaLink").value = "";
+        document.getElementById("fStatus").value = "Available";
+        document.getElementById("fNotes").value = "";
+        formPhotos = [];
+      }
+
+      onCategoryChange();
+      renderPhotoPreviews();
+      openModalWithHistory("formModal");
+    }
+
+    function onCategoryChange() {
+      const cat = document.getElementById("fCategory").value;
+      const editId = document.getElementById("editListingId").value;
+      if (!editId) {
+        document.getElementById("formCodePreview").textContent = "Code: " + generateNextPropCode(cat);
+      }
+      const isRent = cat === "Rent";
+      const isCommBhk = isCommercialType(document.getElementById("fBhk").value);
+      document.getElementById("rentPriceGroup").style.display = isRent ? "block" : "none";
+      document.getElementById("depositGroup").style.display = isRent ? "block" : "none";
+      document.getElementById("tenantPrefGroup").style.display = (isRent && !isCommBhk) ? "block" : "none";
+      document.getElementById("sellPriceGroup").style.display = isRent ? "none" : "block";
+      document.getElementById("areaFacingGroup").style.display = isRent ? "none" : "grid";
+      toggleBachelorCountField();
+    }
+
+    function toggleBachelorCountField() {
+      const pref = document.getElementById("fTenantPref").value;
+      const show = isBachelorAllowed(pref);
+      document.getElementById("bachelorCountGroup").style.display = show ? "block" : "none";
+      if (!show) document.getElementById("fBachelorCount").value = "";
+    }
+
+    function toggleOtherSubLocation() {
+      const val = document.getElementById("fSubLocation").value;
+      document.getElementById("otherSubLocationGroup").style.display = val === "Other" ? "block" : "none";
+    }
+
+    function setSource(src) {
+      formSource = src;
+      const isDirect = src === "Direct Owner";
+      document.getElementById("srcDirectBtn").className = "seg-btn " + (isDirect ? "active-green" : "");
+      document.getElementById("srcBrokerBtn").className = "seg-btn " + (!isDirect ? "active-dark" : "");
+      document.getElementById("ownerFields").style.display = isDirect ? "grid" : "none";
+      document.getElementById("brokerFields").style.display = !isDirect ? "grid" : "none";
+    }
+
+    function setFurnishing(type) {
+      formFurnishing = type;
+      document.getElementById("furnUnfBtn").className = "seg-btn " + (type === "Unfurnished" ? "active-dark" : "");
+      document.getElementById("furnSemiBtn").className = "seg-btn " + (type === "Semi-Furnished" ? "active-dark" : "");
+      document.getElementById("furnFullBtn").className = "seg-btn " + (type === "Furnished" ? "active-dark" : "");
+
+      if (type === "Unfurnished") {
+        formFurniture = [];
+      }
+      renderFurnitureChips();
+    }
+
+    function renderFurnitureChips() {
+      const disabled = formFurnishing === "Unfurnished";
+      document.getElementById("furnitureChipsContainer").innerHTML = FURNITURE_OPTIONS.map(function (item) {
+        const sel = !disabled && formFurniture.indexOf(item) !== -1;
+        return '<button type="button" class="furn-chip ' + (sel ? "selected" : "") + ' ' + (disabled ? "disabled" : "") + '" onclick="toggleFurnitureItem(\'' + escAttr(item) + '\')">' + (sel ? "✓ " : "+ ") + escHtml(item) + '</button>';
+      }).join("");
+    }
+
+    function toggleFurnitureItem(item) {
+      if (formFurnishing === "Unfurnished") return;
+      if (formFurniture.indexOf(item) !== -1) {
+        formFurniture = formFurniture.filter(function (f) { return f !== item; });
+      } else {
+        formFurniture.push(item);
+      }
+      renderFurnitureChips();
+    }
+
+    function compressImageFile(file) {
+      return new Promise(function (resolve) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const maxDim = 760;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            let dataUrl = canvas.toDataURL("image/jpeg", 0.62);
+            if (dataUrl.length > 165000) {
+              dataUrl = canvas.toDataURL("image/jpeg", 0.45);
+            }
+            resolve(dataUrl);
+          };
+          img.onerror = function () { resolve(e.target.result); };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoUpload(e) {
+      const files = Array.from(e.target.files || []).filter(function (f) { return f.type.indexOf("image/") === 0; });
+      if (!files.length) return;
+      const remaining = 5 - formPhotos.length;
+      if (remaining <= 0) {
+        alert("Maximum 5 photos allowed per listing.");
+        return;
+      }
+      const toProcess = files.slice(0, remaining);
+      document.getElementById("compressStatus").textContent = "Compressing " + toProcess.length + " photo(s)...";
+      for (let i = 0; i < toProcess.length; i++) {
+        const compressed = await compressImageFile(toProcess[i]);
+        formPhotos.push(compressed);
+      }
+      document.getElementById("compressStatus").textContent = "✓ " + formPhotos.length + "/5 photos attached";
+      renderPhotoPreviews();
+    }
+
+    function renderPhotoPreviews() {
+      document.getElementById("photoPreviewRow").innerHTML = formPhotos.map(function (src, i) {
+        return '<div class="thumb-wrap"><img src="' + src + '" alt="Photo ' + (i + 1) + '" /><button type="button" class="thumb-del" onclick="removePhoto(' + i + ')">✕</button></div>';
+      }).join("");
+    }
+
+    function removePhoto(idx) {
+      formPhotos.splice(idx, 1);
+      renderPhotoPreviews();
+    }
+
+    function saveListing() {
+      const editId = document.getElementById("editListingId").value;
+      const category = document.getElementById("fCategory").value;
+      const date = document.getElementById("fDate").value || todayISO();
+      const project = document.getElementById("fProject").value.trim();
+      const isDirect = formSource === "Direct Owner";
+      const ownerName = isDirect ? document.getElementById("fOwnerName").value.trim() : "";
+      const ownerPhone = isDirect ? document.getElementById("fOwnerPhone").value.trim() : "";
+
+      if (isDirect && !ownerName) {
+        alert("Please enter Owner Name for Direct Owner listing.");
+        return;
+      }
+      if (isDirect && !ownerPhone) {
+        alert("Please enter Owner Mobile No. for Direct Owner listing.");
+        return;
+      }
+      if (!project) {
+        alert("Please enter Society / Project Name.");
+        return;
+      }
+
+      let subLocation = document.getElementById("fSubLocation").value;
+      if (subLocation === "Other") {
+        subLocation = document.getElementById("fOtherSubLocation").value.trim();
+        if (!subLocation) {
+          alert("Please enter the Other Sub Location name.");
+          return;
+        }
+      }
+
+      const isRent = category === "Rent";
+      const bhkVal = document.getElementById("fBhk").value;
+      const isCommBhk = isCommercialType(bhkVal);
+      const tenantPrefVal = (isRent && !isCommBhk) ? document.getElementById("fTenantPref").value : "";
+      const bCountVal = (isRent && !isCommBhk && isBachelorAllowed(tenantPrefVal))
+        ? document.getElementById("fBachelorCount").value.trim()
+        : "";
+
+      const price = isRent
+        ? Number(document.getElementById("fRentPrice").value || 0)
+        : Number(document.getElementById("fSellPrice").value || 0);
+
+      const existing = editId ? listings.find(function (l) { return l.id === editId; }) : null;
+      const docId = editId || ("ap_" + Date.now() + "_" + Math.floor(Math.random() * 1000));
+      const code = existing && existing.code && existing.category === category ? existing.code : generateNextPropCode(category);
+
+      const payload = {
+        id: docId,
+        code: code,
+        category: category,
+        date: date,
+        source: formSource,
+        ownerName: ownerName,
+        ownerPhone: ownerPhone,
+        lastOwnerCheck: isDirect ? ((existing && existing.lastOwnerCheck) ? existing.lastOwnerCheck : date) : "",
+        brokerName: !isDirect ? document.getElementById("fBrokerName").value.trim() : "",
+        brokerPhone: !isDirect ? document.getElementById("fBrokerPhone").value.trim() : "",
+        project: project,
+        flatNo: document.getElementById("fFlatNo").value.trim(),
+        locality: FIXED_LOCALITY,
+        subLocation: subLocation,
+        bhk: bhkVal,
+        price: price,
+        deposit: isRent ? document.getElementById("fDeposit").value : "",
+        area: isRent ? "" : document.getElementById("fArea").value.trim(),
+        facing: isRent ? "" : document.getElementById("fFacing").value.trim(),
+        tenantPref: tenantPrefVal,
+        bachelorCount: bCountVal,
+        furnishing: formFurnishing,
+        furniture: formFurnishing === "Unfurnished" ? [] : formFurniture.slice(),
+        instaLink: document.getElementById("fInstaLink").value.trim(),
+        status: document.getElementById("fStatus").value,
+        notes: document.getElementById("fNotes").value.trim(),
+        photos: formPhotos.length ? formPhotos.slice() : [DEFAULT_PLACEHOLDER],
+        updatedAt: Date.now()
+      };
+
+      const prevListings = listings.slice();
+      if (editId) {
+        listings = listings.map(function (l) { return l.id === editId ? payload : l; });
+      } else {
+        listings.unshift(payload);
+      }
+
+      if (!saveLocalData()) {
+        listings = prevListings;
+        return;
+      }
+
+      switchTab(category);
+      closeModal("formModal", false);
+    }
+
+    // Leads Add / Edit / Status / Delete
+    function openLeadFormModal(editId) {
+      if (editId) {
+        const item = leads.find(function (l) { return l.id === editId; });
+        if (!item) return;
+        document.getElementById("leadFormTitle").textContent = "Edit Client Lead";
+        document.getElementById("leadCodePreview").textContent = "Code: " + item.code;
+        document.getElementById("editLeadId").value = item.id;
+        document.getElementById("lRequirement").value = item.requirement;
+        document.getElementById("lTenantType").value = item.tenantType || "Family";
+        document.getElementById("lBachelorCount").value = item.bachelorCount || "";
+        document.getElementById("lDate").value = item.date || todayISO();
+        document.getElementById("lName").value = item.name || "";
+        document.getElementById("lPhone").value = item.phone || "";
+        document.getElementById("lLocality").value = FIXED_LOCALITY;
+
+        if (SUB_LOCATIONS.indexOf(item.subLocation) !== -1 && item.subLocation !== "All") {
+          document.getElementById("lSubLocation").value = item.subLocation;
+          document.getElementById("otherLeadSubLocationGroup").style.display = "none";
+          document.getElementById("lOtherSubLocation").value = "";
+        } else {
+          document.getElementById("lSubLocation").value = "Other";
+          document.getElementById("otherLeadSubLocationGroup").style.display = "block";
+          document.getElementById("lOtherSubLocation").value = item.subLocation || "";
+        }
+
+        document.getElementById("lBhk").value = item.bhk || "2 BHK";
+        document.getElementById("lBudget").value = item.budget || "";
+        document.getElementById("lStatus").value = item.status || "Hot / New";
+        document.getElementById("lNotes").value = item.notes || "";
+      } else {
+        document.getElementById("leadFormTitle").textContent = "Add New Client Lead";
+        document.getElementById("editLeadId").value = "";
+        const defReq = activeLeadReq !== "All" ? activeLeadReq : "Need on Rent";
+        document.getElementById("lRequirement").value = defReq;
+        document.getElementById("leadCodePreview").textContent = "Code: " + generateNextLeadCode(defReq);
+        document.getElementById("lTenantType").value = "Family";
+        document.getElementById("lBachelorCount").value = "";
+        document.getElementById("lDate").value = todayISO();
+        document.getElementById("lName").value = "";
+        document.getElementById("lPhone").value = "";
+        document.getElementById("lLocality").value = FIXED_LOCALITY;
+        document.getElementById("lSubLocation").value = "Near Sanand D-mart";
+        document.getElementById("otherLeadSubLocationGroup").style.display = "none";
+        document.getElementById("lOtherSubLocation").value = "";
+        document.getElementById("lBhk").value = "2 BHK";
+        document.getElementById("lBudget").value = "";
+        document.getElementById("lStatus").value = "Hot / New";
+        document.getElementById("lNotes").value = "";
+      }
+
+      onLeadRequirementChange();
+      openModalWithHistory("leadFormModal");
+    }
+
+    function onLeadRequirementChange() {
+      const req = document.getElementById("lRequirement").value;
+      const editId = document.getElementById("editLeadId").value;
+      if (!editId) {
+        document.getElementById("leadCodePreview").textContent = "Code: " + generateNextLeadCode(req);
+      }
+      const isRent = req === "Need on Rent";
+      const isCommBhk = isCommercialType(document.getElementById("lBhk").value);
+      document.getElementById("leadTenantGroup").style.display = (isRent && !isCommBhk) ? "block" : "none";
+      document.getElementById("lBudgetLabel").textContent = isRent ? "Client Budget (₹/Month)" : "Client Budget (Total ₹)";
+      toggleLeadBachelorCountField();
+    }
+
+    function toggleLeadBachelorCountField() {
+      const pref = document.getElementById("lTenantType").value;
+      const show = isBachelorAllowed(pref);
+      document.getElementById("leadBachelorCountGroup").style.display = show ? "block" : "none";
+      if (!show) document.getElementById("lBachelorCount").value = "";
+    }
+
+    function toggleOtherLeadSubLocation() {
+      const val = document.getElementById("lSubLocation").value;
+      document.getElementById("otherLeadSubLocationGroup").style.display = val === "Other" ? "block" : "none";
+    }
+
+    function saveLead() {
+      const editId = document.getElementById("editLeadId").value;
+      const name = document.getElementById("lName").value.trim();
+      const phone = document.getElementById("lPhone").value.trim();
+      if (!name) {
+        alert("Please enter Customer Name.");
+        return;
+      }
+      if (!phone) {
+        alert("Please enter Customer Phone Number.");
+        return;
+      }
+
+      let subLocation = document.getElementById("lSubLocation").value;
+      if (subLocation === "Other") {
+        subLocation = document.getElementById("lOtherSubLocation").value.trim();
+        if (!subLocation) {
+          alert("Please enter the Other Sub Location name.");
+          return;
+        }
+      }
+
+      const req = document.getElementById("lRequirement").value;
+      const bhkVal = document.getElementById("lBhk").value;
+      const isCommBhk = isCommercialType(bhkVal);
+      const tType = (req === "Need on Rent" && !isCommBhk) ? document.getElementById("lTenantType").value : "";
+      const bCountVal = (req === "Need on Rent" && !isCommBhk && isBachelorAllowed(tType))
+        ? document.getElementById("lBachelorCount").value.trim()
+        : "";
+
+      const existing = editId ? leads.find(function (l) { return l.id === editId; }) : null;
+      const docId = editId || ("apl_" + Date.now() + "_" + Math.floor(Math.random() * 1000));
+      let code = generateNextLeadCode(req);
+      if (existing && existing.code && existing.requirement === req) {
+        code = existing.code;
+      }
+
+      const payload = {
+        id: docId,
+        code: code,
+        requirement: req,
+        tenantType: tType,
+        bachelorCount: bCountVal,
+        date: document.getElementById("lDate").value || todayISO(),
+        name: name,
+        phone: phone,
+        locality: FIXED_LOCALITY,
+        subLocation: subLocation,
+        bhk: bhkVal,
+        budget: Number(document.getElementById("lBudget").value || 0),
+        status: document.getElementById("lStatus").value,
+        notes: document.getElementById("lNotes").value.trim(),
+        updatedAt: Date.now()
+      };
+
+      const prevLeads = leads.slice();
+      if (editId) {
+        leads = leads.map(function (l) { return l.id === editId ? payload : l; });
+      } else {
+        leads.unshift(payload);
+      }
+
+      if (!saveLocalData()) {
+        leads = prevLeads;
+        return;
+      }
+
+      closeModal("leadFormModal", false);
+      renderAll();
+    }
+
+    function cycleLeadStatus(id) {
+      const item = leads.find(function (l) { return l.id === id; });
+      if (!item) return;
+      const idx = LEAD_STATUSES.indexOf(item.status);
+      item.status = LEAD_STATUSES[(idx + 1) % LEAD_STATUSES.length];
+      item.updatedAt = Date.now();
+      saveLocalData();
+      renderLeadsFeed();
+    }
+
+    function deleteLead(id) {
+      if (!confirm("Delete this client lead?")) return;
+      leads = leads.filter(function (l) { return l.id !== id; });
+      saveLocalData();
+      renderAll();
+    }
+
+    // Editable Client WhatsApp Pitch (STRICTLY NO Owner Name, Mobile, Society Name, or Flat No.)
+    function openWhatsAppModal(id) {
+      const item = listings.find(function (l) { return l.id === id; });
+      if (!item) return;
+      const isRent = item.category === "Rent";
+      const isCommBhk = isCommercialType(item.bhk);
+      const tenantDisp = formatTenantDisplay(item.tenantPref, item.bachelorCount);
+      const lines = [
+        "*AYANSH PROPERTY SOLUTIONS • " + item.category.toUpperCase() + " PROPERTY (" + item.code + ")*",
+        "📍 *Location:* " + (item.subLocation ? item.subLocation + ", " : "") + FIXED_LOCALITY,
+        "🏠 *Configuration:* " + item.bhk,
+        isRent
+          ? "💰 *Rent:* " + formatRupees(item.price) + "/month (Deposit: " + (item.deposit || "2 Months Rent") + ")"
+          : "💰 *Price:* " + formatRupees(item.price),
+        "🛋️ *Furnishing:* " + item.furnishing
+      ];
+
+      if (item.furnishing !== "Unfurnished" && item.furniture && item.furniture.length) {
+        lines.push("✨ *Includes:* " + item.furniture.join(", "));
+      }
+      if (isRent && !isCommBhk && tenantDisp) {
+        lines.push("👨‍👩‍👦 *Preferred:* " + tenantDisp);
+      }
+      if (!isRent && item.area) {
+        lines.push("📐 *Area:* " + item.area + (item.facing ? " (" + item.facing + ")" : ""));
+      }
+      if (item.instaLink) {
+        lines.push("🎥 *Video Walkthrough:* " + item.instaLink);
+      }
+      lines.push("");
+      lines.push("📞 Contact *" + OWNER_NAME + " (" + FIRM_NAME + ")* for site visit!");
+
+      document.getElementById("waPitchTextarea").value = lines.join("\n");
+      openModalWithHistory("waModal");
+    }
+
+    function sendWhatsAppNow() {
+      const text = document.getElementById("waPitchTextarea").value;
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    }
+
+    // Owner Availability Follow-Up (WhatsApp) — Direct Owner Only
+    function openOwnerWaModal(id) {
+      const item = listings.find(function (l) { return l.id === id; });
+      if (!item || item.source !== "Direct Owner") return;
+      document.getElementById("ownerWaListingId").value = item.id;
+      document.getElementById("ownerWaSubtitle").textContent = "To: " + (item.ownerName || "Owner") + " (" + (item.ownerPhone || "No phone") + ")";
+
+      const unitRef = item.project + (item.flatNo ? " (" + item.flatNo + ")" : "");
+      const isRent = item.category === "Rent";
+      const msgLines = isRent
+        ? [
+            "Namaste " + (item.ownerName || "Sir/Madam") + ",",
+            "Main *" + OWNER_NAME + "* (*" + FIRM_NAME + "*, Sanand) se bol raha hoon.",
+            "",
+            "Aapki *" + item.bhk + "* property — *" + unitRef + "* (" + (item.subLocation || FIXED_LOCALITY) + ") ka quick availability update chahiye tha.",
+            "Kya ye property abhi *Available* hai ya *Rent out* ho gayi hai?",
+            "",
+            "Please reply kar dijiyega taaki genuine clients ko timely update de sakein. Dhanyawad!"
+          ]
+        : [
+            "Namaste " + (item.ownerName || "Sir/Madam") + ",",
+            "Main *" + OWNER_NAME + "* (*" + FIRM_NAME + "*, Sanand) se bol raha hoon.",
+            "",
+            "Aapki *" + item.bhk + "* property — *" + unitRef + "* (" + (item.subLocation || FIXED_LOCALITY) + ") ka quick availability update chahiye tha.",
+            "Kya ye property abhi *Available for Sale* hai ya *Sold out* ho gayi hai?",
+            "",
+            "Please reply kar dijiyega. Dhanyawad!"
+          ];
+
+      document.getElementById("ownerWaTextarea").value = msgLines.join("\n");
+      openModalWithHistory("ownerWaModal");
+    }
+
+    function markOwnerChecked(id) {
+      const item = listings.find(function (l) { return l.id === id; });
+      if (!item) return;
+      item.lastOwnerCheck = todayISO();
+      item.updatedAt = Date.now();
+      saveLocalData();
+      renderAll();
+    }
+
+    function markOwnerCheckedFromModal() {
+      const id = document.getElementById("ownerWaListingId").value;
+      markOwnerChecked(id);
+      closeModal("ownerWaModal", false);
+    }
+
+    function sendOwnerWhatsAppNow() {
+      const id = document.getElementById("ownerWaListingId").value;
+      const item = listings.find(function (l) { return l.id === id; });
+      const text = document.getElementById("ownerWaTextarea").value;
+      let waPhone = "";
+      if (item && item.ownerPhone) {
+        const digits = String(item.ownerPhone).replace(/[^0-9]/g, "");
+        waPhone = digits.length === 10 ? "91" + digits : digits;
+      }
+      markOwnerChecked(id);
+      closeModal("ownerWaModal", false);
+      const url = waPhone
+        ? "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(text)
+        : "https://wa.me/?text=" + encodeURIComponent(text);
+      window.open(url, "_blank");
+    }
+
+    // Backup & Restore Functions
+    function openBackupModal() {
+      document.getElementById("restoreBackupInput").value = "";
+      openModalWithHistory("backupModal");
+    }
+
+    function exportBackupJson() {
+      const data = {
+        firm: FIRM_NAME,
+        owner: OWNER_NAME,
+        exportedAt: new Date().toISOString(),
+        listings: listings,
+        leads: leads
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Ayansh-Property-Solutions-Backup-" + todayISO() + ".json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    function importBackupJson(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed.listings) || !Array.isArray(parsed.leads)) {
+            alert("Invalid backup file format.");
+            return;
+          }
+          if (!confirm("Restore " + parsed.listings.length + " properties and " + parsed.leads.length + " leads? Current data will be replaced.")) {
+            return;
+          }
+          listings = parsed.listings;
+          leads = parsed.leads;
+          saveLocalData();
+          renderAll();
+          closeModal("backupModal", false);
+          alert("Backup restored successfully!");
+        } catch (err) {
+          alert("Could not read backup file: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      checkSession();
+      loadLocalData();
+    });
+  </script>
+</body>
+</html>
